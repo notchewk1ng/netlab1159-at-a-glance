@@ -1,0 +1,1700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NETLAB 1159 at a Glance</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&display=swap');
+
+:root{
+  --cream:#fdfbf2;
+  --ink:#4a3728;
+  --text:#262218;
+  --muted:#625b50;
+  --lav:#f1edfa;
+  --sage:#e9f3ef;
+  --mint:#9ed4c7;
+  --yellow:#f5e6b8;
+  --peach:#f5e8dc;
+  --blue:#293d6c;
+  --navy:#19233f;
+  --line:#d6d1c4;
+  --star:#293d6c;
+  --purple:#a98ae8;
+  --packet:#b7f34d;
+  --cat6:#f0b789;
+  --wireless:#c4a7ff;
+}
+
+*{
+  box-sizing:border-box;
+  font-family:"Be Vietnam Pro",sans-serif;
+}
+
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  background:transparent;
+  color:var(--text);
+}
+
+body{
+  padding:18px 22px;
+  font-size:15px;
+}
+
+.container{
+  position:relative;
+  width:100%;
+  max-width:1100px;
+  margin:auto;
+  container-type:inline-size;
+}
+
+h1,h2,h3,p{margin-top:0}
+
+p{
+  font-size:13px;
+  line-height:1.6;
+  margin-bottom:0;
+}
+
+/* NETLAB NOTCHED BORDERS */
+
+.px{
+  --b:var(--ink);
+  box-shadow:
+    inset 0 -2px 0 var(--line),
+    0 -2px 0 var(--b),
+    -2px 0 0 var(--b),
+    0 2px 0 var(--b),
+    2px 0 0 var(--b),
+    0 4px 0 var(--b),
+    4px 0 0 var(--b),
+    2px 4px 0 var(--b),
+    4px 2px 0 var(--b);
+}
+
+.cut{
+  clip-path:polygon(
+    7px 0,
+    calc(100% - 7px) 0,
+    100% 7px,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    7px 100%,
+    0 calc(100% - 7px),
+    0 7px
+  );
+}
+
+/* SPARKLING STARS */
+
+.s{
+  position:absolute;
+  pointer-events:none;
+  z-index:-1;
+  background:var(--star);
+}
+
+.s.q{width:7px;height:7px}
+
+.s.p{
+  width:18px;
+  height:18px;
+  background:
+    linear-gradient(var(--star),var(--star))
+      center/100% 5px no-repeat,
+    linear-gradient(var(--star),var(--star))
+      center/5px 100% no-repeat;
+}
+
+@keyframes tw{
+  0%,100%{opacity:.25;transform:scale(.75)}
+  50%{opacity:1;transform:scale(1.2)}
+}
+
+.tw{animation:tw 3s ease-in-out infinite}
+
+/* TITLE */
+
+.title-wrap{
+  position:relative;
+  margin:6px 4px 24px 0;
+}
+
+.title-shadow{
+  position:absolute;
+  inset:9px -9px -9px 9px;
+  background:#ded2f4;
+  pointer-events:none;
+}
+
+.title-panel{
+  position:relative;
+  display:grid;
+  grid-template-columns:94px minmax(0,1fr);
+  gap:20px;
+  align-items:center;
+  padding:18px 22px;
+  background:var(--cream);
+}
+
+.title-icon{
+  width:88px;
+  height:88px;
+  display:grid;
+  place-items:center;
+  background:var(--navy);
+}
+
+.title-icon svg{
+  width:66px;
+  height:66px;
+  shape-rendering:crispEdges;
+  image-rendering:pixelated;
+}
+
+.title-content{min-width:0}
+
+.title-content h1{
+  margin:0;
+  font-size:clamp(22px,3.4vw,32px);
+  font-weight:600;
+  line-height:1.3;
+  color:var(--navy);
+}
+
+.title-divider{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin:12px 0 10px;
+}
+
+.title-divider::before{
+  content:"";
+  flex:1;
+  height:2px;
+  background:var(--ink);
+}
+
+.title-dot{
+  width:6px;
+  height:6px;
+  background:#c9b6ec;
+}
+
+.title-subtitle{
+  font-size:12px;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:#285f59;
+}
+
+/* NETWORK TOPOLOGY */
+
+.topology-panel{
+  background:var(--navy);
+  color:var(--cream);
+  padding:18px 20px 14px;
+  margin-bottom:22px;
+}
+
+.topology-heading{
+  margin:0 0 12px;
+  font-size:20px;
+  font-weight:600;
+  color:var(--cream);
+}
+
+.dwrap{
+  overflow-x:auto;
+  padding:4px 0;
+}
+
+.dwrap svg{
+  display:block;
+  width:100%;
+  min-width:650px;
+  height:auto;
+}
+
+.topology-panel text{
+  font-size:11px;
+  fill:var(--cream);
+}
+
+.topology-panel .sm{
+  font-size:10px;
+  fill:#c9c3d6;
+}
+
+.equipment{
+  stroke:#fdfbf2;
+  stroke-width:2;
+  stroke-linejoin:miter;
+}
+
+.packet{
+  fill:var(--packet);
+  stroke:#34531a;
+  stroke-width:.8;
+  shape-rendering:crispEdges;
+}
+
+.topology-cat6{
+  fill:none;
+  stroke:var(--cat6);
+  stroke-width:3.5;
+}
+
+.topology-wireless{
+  fill:none;
+  stroke:var(--wireless);
+  stroke-width:3.5;
+  stroke-dasharray:2 9;
+  animation:wirelessFlow 2.5s linear infinite;
+}
+
+@keyframes wirelessFlow{
+  from{stroke-dashoffset:0}
+  to{stroke-dashoffset:-44}
+}
+
+/* TOPOLOGY LEGEND */
+
+.key{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  margin-top:12px;
+  font-size:11px;
+  color:#c9c3d6;
+}
+
+.key span{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.key i{
+  display:inline-block;
+  flex:none;
+}
+
+.k-f{
+  width:22px;
+  height:4px;
+  background:var(--cream);
+}
+
+.k-c{
+  width:22px;
+  border-top:2px dashed var(--purple);
+}
+
+.k-cat{
+  width:22px;
+  border-top:3px solid var(--cat6);
+}
+
+.k-w{
+  width:22px;
+  border-top:3px dotted var(--wireless);
+}
+
+.k-spare{
+  width:22px;
+  border-top:2px dotted #f0b789;
+}
+
+/* NETWORK STATISTICS */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:26px;
+}
+
+.stat{
+  padding:14px 10px 12px;
+  text-align:center;
+}
+
+.stat:nth-child(1){background:var(--sage)}
+.stat:nth-child(2){background:var(--lav)}
+.stat:nth-child(3){background:var(--yellow)}
+.stat:nth-child(4){background:var(--peach)}
+
+.stat b{
+  display:block;
+  font-size:clamp(34px,5vw,48px);
+  line-height:1;
+  font-weight:600;
+  color:var(--blue);
+}
+
+.stat span{
+  display:block;
+  margin-top:8px;
+  font-size:12px;
+  line-height:1.4;
+  color:var(--muted);
+}
+
+/* SECTIONS */
+
+.sec{margin-bottom:26px}
+
+.hd{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.hd h2{
+  margin:0;
+  font-size:20px;
+  font-weight:600;
+  color:var(--ink);
+}
+
+.hd::after{
+  content:"";
+  height:2px;
+  flex:1;
+  background:var(--line);
+}
+
+.g2,.g3,.g4{
+  display:grid;
+  gap:14px;
+}
+
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* NOTCHED PIXEL ICONS */
+
+.ico{
+  width:40px;
+  height:40px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  background:rgba(255,255,255,.65);
+  border:none;
+  border-radius:0;
+  box-shadow:none;
+  clip-path:polygon(
+    7px 0,
+    calc(100% - 7px) 0,
+    100% 7px,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    7px 100%,
+    0 calc(100% - 7px),
+    0 7px
+  );
+}
+
+.ico svg{
+  width:22px;
+  height:22px;
+  fill:none;
+  stroke:var(--blue);
+  stroke-width:2;
+  stroke-linecap:square;
+  stroke-linejoin:miter;
+  shape-rendering:crispEdges;
+  image-rendering:pixelated;
+}
+
+/* NETWORK DESIGN */
+
+.dz{
+  padding:16px;
+  min-width:0;
+}
+
+.dz:nth-child(1){background:var(--sage)}
+.dz:nth-child(2){background:var(--lav)}
+.dz:nth-child(3){background:var(--yellow)}
+
+.dz .ico{margin-bottom:10px}
+
+.dz h3{
+  font-size:19px;
+  font-weight:600;
+  color:var(--blue);
+  margin:0 0 2px;
+}
+
+.dz .l{
+  font-size:14px;
+  margin-bottom:6px;
+}
+
+.dz p{color:var(--muted)}
+
+/* CONNECTIVITY */
+
+.cn{
+  background:var(--cream);
+  padding:14px 16px;
+  min-width:0;
+}
+
+.cn h3{
+  font-size:16px;
+  font-weight:600;
+  color:var(--ink);
+  margin:0 0 6px;
+}
+
+.media-line{
+  position:relative;
+  width:100%;
+  height:18px;
+  margin-bottom:12px;
+  overflow:hidden;
+}
+
+.fiber{
+  background:
+    linear-gradient(var(--ink),var(--ink))
+    center/100% 6px no-repeat;
+}
+
+.fiber::after{
+  content:"";
+  position:absolute;
+  top:6px;
+  left:-22%;
+  width:22%;
+  height:6px;
+  background:var(--packet);
+  animation:fiberTravel 3.2s linear infinite;
+}
+
+@keyframes fiberTravel{
+  from{left:-22%}
+  to{left:100%}
+}
+
+.cat6{
+  background:
+    linear-gradient(#a89c88,#a89c88)
+    center/100% 3px no-repeat;
+}
+
+.cat6 .media-packet{
+  position:absolute;
+  top:6px;
+  left:-10px;
+  width:7px;
+  height:7px;
+  background:var(--packet);
+  animation:packetTravel 4s linear infinite;
+}
+
+.cat6 .media-packet:nth-child(2){
+  animation-delay:-1.3s;
+}
+
+.cat6 .media-packet:nth-child(3){
+  animation-delay:-2.6s;
+}
+
+@keyframes packetTravel{
+  from{left:-10px}
+  to{left:100%}
+}
+
+.wifi{
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #7d6cc4 0 11px,
+      transparent 11px 25px
+    ) 0 center/50px 4px repeat-x;
+  animation:wifiTravel 3s linear infinite;
+}
+
+@keyframes wifiTravel{
+  from{background-position:0 center}
+  to{background-position:50px center}
+}
+
+/* MULTIMEDIA APPLICATIONS */
+
+.ap{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding:16px;
+  min-width:0;
+}
+
+.ap:nth-child(1),
+.ap:nth-child(5){background:var(--sage)}
+
+.ap:nth-child(2){background:var(--yellow)}
+.ap:nth-child(3){background:var(--lav)}
+.ap:nth-child(4){background:var(--peach)}
+
+.ap:nth-child(5){grid-column:1/-1}
+
+.ap h3{
+  font-size:15px;
+  font-weight:600;
+  color:var(--ink);
+  margin:0 0 5px;
+}
+
+/* DESIGN OBJECTIVES */
+
+.ob{
+  background:var(--cream);
+  padding:14px;
+  text-align:center;
+}
+
+.ob .ico{
+  margin:0 auto 8px;
+  background:var(--lav);
+}
+
+.ob h3{
+  font-size:16px;
+  font-weight:600;
+  color:var(--blue);
+  margin:0 0 6px;
+}
+
+.ob p{font-size:12px}
+
+/* COST */
+
+.cost{
+  background:var(--yellow);
+  padding:20px 22px;
+}
+
+.num{
+  font-size:clamp(28px,4vw,38px);
+  font-weight:600;
+  color:var(--blue);
+  line-height:1.1;
+}
+
+.lbl{
+  font-size:13px;
+  margin-top:5px;
+}
+
+.cost p{
+  font-size:12px;
+  line-height:1.7;
+  margin-top:14px;
+}
+
+/* KNOWN LIMITATIONS */
+
+.lm{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:14px 16px;
+  background:var(--cream);
+  min-width:0;
+}
+
+.lm .ico{background:var(--peach)}
+.lm .ico svg{stroke:#8a4b2a}
+
+.lm h3{
+  font-size:15px;
+  font-weight:600;
+  margin:0 0 4px;
+}
+
+.lm p{color:var(--muted)}
+
+/* FINAL CALL TO ACTION */
+
+.close{
+  margin-top:28px;
+  padding:24px 26px;
+  background:var(--lav);
+  text-align:center;
+}
+
+.close h2{
+  font-size:22px;
+  font-weight:600;
+  color:var(--blue);
+  margin:0 0 10px;
+}
+
+.close p{
+  max-width:780px;
+  margin:0 auto;
+  font-size:14px;
+  line-height:1.75;
+}
+
+.cta-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  max-width:860px;
+  margin:16px auto 0;
+  padding:0;
+  list-style:none;
+  counter-reset:cta-step;
+  text-align:left;
+}
+
+.cta-list li{
+  position:relative;
+  min-height:48px;
+  padding:10px 12px 10px 44px;
+  background:rgba(255,255,255,.62);
+  border:1px solid rgba(74,55,40,.18);
+  font-size:12px;
+  line-height:1.45;
+  counter-increment:cta-step;
+}
+
+.cta-list li::before{
+  content:counter(cta-step);
+  position:absolute;
+  left:12px;
+  top:50%;
+  width:22px;
+  height:22px;
+  transform:translateY(-50%);
+  background:var(--blue);
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:11px;
+  font-weight:600;
+  clip-path:polygon(
+    4px 0,
+    100% 0,
+    100% calc(100% - 4px),
+    calc(100% - 4px) 100%,
+    0 100%,
+    0 4px
+  );
+}
+
+.act{
+  display:inline-block;
+  margin-top:16px;
+  padding:10px 16px;
+  background:var(--yellow);
+  color:var(--ink);
+  font-size:14px;
+  font-weight:600;
+}
+
+.note{
+  margin-top:18px;
+  text-align:center;
+  font-size:12px;
+  line-height:1.6;
+  color:var(--muted);
+}
+
+/* RESPONSIVE */
+
+@container (max-width:800px){
+  .stats,.g4{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .g3{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@container (max-width:520px){
+  .cta-list{
+    grid-template-columns:1fr;
+  }
+
+  .title-panel{
+    grid-template-columns:64px minmax(0,1fr);
+    gap:12px;
+    padding:14px;
+  }
+
+  .title-icon{
+    width:60px;
+    height:60px;
+  }
+
+  .title-icon svg{
+    width:46px;
+    height:46px;
+  }
+
+  .title-content h1{font-size:20px}
+
+  .title-subtitle{
+    font-size:10px;
+    letter-spacing:.5px;
+  }
+
+  .g2,.g3{grid-template-columns:1fr}
+  .ap:nth-child(5){grid-column:auto}
+  .close{padding:20px 16px}
+}
+
+@container (max-width:350px){
+  .stats,.g4{grid-template-columns:1fr}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .tw,.wifi,.topology-wireless{
+    animation:none;
+  }
+
+  .packet,
+  .cat6 .media-packet{
+    display:none;
+  }
+
+  .fiber::after{
+    display:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- REUSABLE ICONS -->
+
+<svg width="0" height="0"
+     style="position:absolute"
+     aria-hidden="true">
+
+  <symbol id="i-edit" viewBox="0 0 24 24">
+    <path d="M4 20 L14 10"/>
+    <path d="M14 10 L18 6 L20 8 L16 12"/>
+  </symbol>
+
+  <symbol id="i-live" viewBox="0 0 24 24">
+    <path d="M3 6 H21 V16 H3 Z"/>
+    <path d="M9 20 H15"/>
+    <path d="M10 9 L14 11 L10 13 Z"/>
+  </symbol>
+
+  <symbol id="i-learn" viewBox="0 0 24 24">
+    <path d="M3 8 L12 4 L21 8 L12 12 Z"/>
+    <path d="M7 11 V16 H17 V11"/>
+  </symbol>
+
+  <symbol id="i-team" viewBox="0 0 24 24">
+    <path d="M8 8 H10 V10 H8 Z"/>
+    <path d="M15 8 H17 V10 H15 Z"/>
+    <path d="M4 19 V15 H12 V19"/>
+    <path d="M12 19 V15 H20 V19"/>
+  </symbol>
+
+  <symbol id="i-store" viewBox="0 0 24 24">
+    <path d="M4 5 H20 V9 H4 Z"/>
+    <path d="M4 11 H20 V15 H4 Z"/>
+    <path d="M4 17 H20 V21 H4 Z"/>
+  </symbol>
+
+  <symbol id="i-speed" viewBox="0 0 24 24">
+    <path d="M3 19 H21"/>
+    <path d="M6 19 V13"/>
+    <path d="M12 19 V8"/>
+    <path d="M18 19 V4"/>
+  </symbol>
+
+  <symbol id="i-rel" viewBox="0 0 24 24">
+    <path d="M5 9 H17 L14 6"/>
+    <path d="M19 15 H7 L10 18"/>
+  </symbol>
+
+  <symbol id="i-sec" viewBox="0 0 24 24">
+    <path d="M12 3 L20 6 V12 L12 21 L4 12 V6 Z"/>
+  </symbol>
+
+  <symbol id="i-grow" viewBox="0 0 24 24">
+    <path d="M5 19 L19 5"/>
+    <path d="M11 5 H19 V13"/>
+  </symbol>
+
+  <symbol id="i-top" viewBox="0 0 24 24">
+    <path d="M12 4 V10"/>
+    <path d="M5 20 V14 H19 V20"/>
+    <path d="M12 10 V14"/>
+  </symbol>
+
+  <symbol id="i-rstp" viewBox="0 0 24 24">
+    <path d="M4 12 H20"/>
+    <path d="M8 8 L4 12 L8 16"/>
+    <path d="M16 8 L20 12 L16 16"/>
+  </symbol>
+
+  <symbol id="i-vlan" viewBox="0 0 24 24">
+    <path d="M4 5 H20 V9 H4 Z"/>
+    <path d="M4 11 H14 V15 H4 Z"/>
+    <path d="M4 17 H9 V21 H4 Z"/>
+  </symbol>
+
+  <symbol id="i-warn" viewBox="0 0 24 24">
+    <path d="M12 4 L21 20 H3 Z"/>
+    <path d="M12 10 V14"/>
+    <path d="M12 17 V18"/>
+  </symbol>
+
+</svg>
+
+<main class="container">
+
+  <!-- STARS -->
+
+  <span class="s p tw"
+        style="top:10px;left:3%"></span>
+
+  <span class="s q tw"
+        style="top:35px;right:7%;animation-delay:.8s"></span>
+
+  <span class="s p tw"
+        style="top:48%;right:-12px;animation-delay:1.3s"></span>
+
+  <span class="s q tw"
+        style="bottom:100px;left:2%;animation-delay:.5s"></span>
+
+  <!-- TITLE -->
+
+  <div class="title-wrap">
+
+    <div class="title-shadow"></div>
+
+    <header class="title-panel px">
+
+      <div class="title-icon cut">
+
+        <svg viewBox="0 0 64 64"
+             xmlns="http://www.w3.org/2000/svg"
+             aria-hidden="true">
+
+          <rect x="10" y="8"
+                width="44" height="14"
+                fill="#fdfbf2"/>
+
+          <rect x="16" y="13"
+                width="5" height="5"
+                fill="#293d6c"/>
+
+          <rect x="25" y="13"
+                width="5" height="5"
+                fill="#293d6c"/>
+
+          <rect x="42" y="13"
+                width="6" height="5"
+                fill="#293d6c"/>
+
+          <rect x="10" y="26"
+                width="44" height="14"
+                fill="#fdfbf2"/>
+
+          <rect x="16" y="31"
+                width="5" height="5"
+                fill="#293d6c"/>
+
+          <rect x="25" y="31"
+                width="5" height="5"
+                fill="#293d6c"/>
+
+          <rect x="42" y="31"
+                width="6" height="5"
+                fill="#293d6c"/>
+
+          <path
+            d="M32 40 V48
+               M14 48 H50
+               M14 48 V54
+               M32 48 V54
+               M50 48 V54"
+            stroke="#fdfbf2"
+            stroke-width="4"
+            fill="none"/>
+
+          <rect x="9" y="54"
+                width="10" height="6"
+                fill="#fdfbf2"/>
+
+          <rect x="27" y="54"
+                width="10" height="6"
+                fill="#fdfbf2"/>
+
+          <rect x="45" y="54"
+                width="10" height="6"
+                fill="#fdfbf2"/>
+
+        </svg>
+
+      </div>
+
+      <div class="title-content">
+
+        <h1>NETLAB 1159 at a Glance</h1>
+
+        <div class="title-divider">
+          <span class="title-dot"></span>
+          <span class="title-dot"></span>
+          <span class="title-dot"></span>
+        </div>
+
+        <div class="title-subtitle">
+          Multimedia Laboratory Network Design
+        </div>
+
+      </div>
+
+    </header>
+
+  </div>
+
+  <!-- ANIMATED NETWORK TOPOLOGY -->
+
+  <section class="topology-panel px">
+
+    <h2 class="topology-heading">
+      Network Topology
+    </h2>
+
+    <div class="dwrap">
+
+      <svg viewBox="0 0 720 265"
+           xmlns="http://www.w3.org/2000/svg"
+           role="img"
+           aria-label="Illustrative animated network topology showing the gateway, core switch, six active access switches, three RSTP cross-links, Cat6 workstations, Wi-Fi 6, and disconnected cold spare">
+
+        <defs>
+
+          <path id="gateway-shape"
+                d="M296 8 H424 L430 14 V30
+                   L424 36 H296 L290 30 V14 Z"/>
+
+          <path id="core-shape"
+                d="M286 54 H434 L440 60 V82
+                   L434 88 H286 L280 82 V60 Z"/>
+
+          <path id="packet-main"
+                d="M360 36 V104 H60 V122"/>
+
+          <path id="packet-r1"
+                d="M360 36 V104 H168 V122"/>
+
+          <path id="packet-r2"
+                d="M360 36 V104 H276 V122"/>
+
+          <path id="packet-r3"
+                d="M360 36 V104 H384 V122"/>
+
+          <path id="packet-r4"
+                d="M360 36 V104 H492 V122"/>
+
+          <path id="packet-r5"
+                d="M360 36 V104 H600 V122"/>
+
+          <path id="packet-ws1"
+                d="M40 152 V210"/>
+
+          <path id="packet-ws2"
+                d="M80 152 V210"/>
+
+        </defs>
+
+        <!-- FIBER CONNECTIONS -->
+
+        <g stroke="#fdfbf2"
+           stroke-width="4"
+           fill="none">
+
+          <path d="
+            M360 36 V54
+            M360 88 V104
+            M60 104 H600
+            M60 104 V122
+            M168 104 V122
+            M276 104 V122
+            M384 104 V122
+            M492 104 V122
+            M600 104 V122
+          "/>
+
+        </g>
+
+        <!-- CAT6 CONNECTIONS -->
+
+        <g class="topology-cat6">
+          <path d="M40 152 V210"/>
+          <path d="M80 152 V210"/>
+        </g>
+
+        <!-- WIRELESS CONNECTION -->
+
+        <path class="topology-wireless"
+              d="M600 104 H680 V150"/>
+
+        <!-- LIME-GREEN MOVING PACKETS -->
+
+        <g class="packet">
+
+          <rect x="-3" y="-3" width="6" height="6">
+            <animateMotion dur="5s" repeatCount="indefinite">
+              <mpath href="#packet-main"/>
+            </animateMotion>
+          </rect>
+
+          <rect x="-3" y="-3" width="6" height="6">
+            <animateMotion dur="6s" begin="1s"
+                           repeatCount="indefinite">
+              <mpath href="#packet-r1"/>
+            </animateMotion>
+          </rect>
+
+          <rect x="-3" y="-3" width="6" height="6">
+            <animateMotion dur="5.5s" begin="2s"
+                           repeatCount="indefinite">
+              <mpath href="#packet-r2"/>
+            </animateMotion>
+          </rect>
+
+          <rect x="-3" y="-3" width="6" height="6">
+            <animateMotion dur="6.5s" begin=".5s"
+                           repeatCount="indefinite">
+              <mpath href="#packet-r3"/>
+            </animateMotion>
+          </rect>
+
+          <rect x="-3" y="-3" width="6" height="6">
+            <animateMotion dur="5.8s" begin="1.5s"
+                           repeatCount="indefinite">
+              <mpath href="#packet-r4"/>
+            </animateMotion>
+          </rect>
+
+          <rect x="-3" y="-3" width="6" height="6">
+            <animateMotion dur="6.2s" begin="2.5s"
+                           repeatCount="indefinite">
+              <mpath href="#packet-r5"/>
+            </animateMotion>
+          </rect>
+
+          <rect x="-3" y="-3" width="6" height="6">
+            <animateMotion dur="3.5s" begin="1.2s"
+                           repeatCount="indefinite">
+              <mpath href="#packet-ws1"/>
+            </animateMotion>
+          </rect>
+
+          <rect x="-3" y="-3" width="6" height="6">
+            <animateMotion dur="4s" begin="2s"
+                           repeatCount="indefinite">
+              <mpath href="#packet-ws2"/>
+            </animateMotion>
+          </rect>
+
+        </g>
+
+        <!-- GATEWAY -->
+
+        <use href="#gateway-shape"
+             class="equipment"
+             fill="#2c3a63"/>
+
+        <text x="360" y="26"
+              text-anchor="middle">
+          ER8411 gateway
+        </text>
+
+        <!-- CORE SWITCH -->
+
+        <use href="#core-shape"
+             class="equipment"
+             fill="#9ed4c7"/>
+
+        <text x="360" y="75"
+              text-anchor="middle"
+              style="fill:#19233f">
+          MikroTik core switch
+        </text>
+
+        <!-- SIX ACCESS SWITCHES -->
+
+        <g fill="#2c3a63" class="equipment">
+
+          <path d="M26 122 H94 L100 128 V146 L94 152 H26 L20 146 V128 Z"/>
+          <path d="M134 122 H202 L208 128 V146 L202 152 H134 L128 146 V128 Z"/>
+          <path d="M242 122 H310 L316 128 V146 L310 152 H242 L236 146 V128 Z"/>
+          <path d="M350 122 H418 L424 128 V146 L418 152 H350 L344 146 V128 Z"/>
+          <path d="M458 122 H526 L532 128 V146 L526 152 H458 L452 146 V128 Z"/>
+          <path d="M566 122 H634 L640 128 V146 L634 152 H566 L560 146 V128 Z"/>
+
+        </g>
+
+        <g text-anchor="middle">
+          <text x="60" y="141">Main Lab</text>
+          <text x="168" y="141">Room 1</text>
+          <text x="276" y="141">Room 2</text>
+          <text x="384" y="141">Room 3</text>
+          <text x="492" y="141">Room 4</text>
+          <text x="600" y="141">Room 5</text>
+        </g>
+
+        <!-- STATIC RSTP CROSS-LINKS -->
+
+        <g fill="none"
+           stroke="#a98ae8"
+           stroke-width="3"
+           stroke-dasharray="4 3">
+
+          <path d="M60 152 V170 H168 V152"/>
+          <path d="M276 152 V170 H384 V152"/>
+          <path d="M492 152 V170 H600 V152"/>
+
+        </g>
+
+        <text x="360" y="192"
+              text-anchor="middle"
+              class="sm">
+          3 planned redundant cross-links (RSTP)
+        </text>
+
+        <!-- WORKSTATIONS -->
+
+        <g fill="#19233f" class="equipment">
+
+          <path d="M34 210 H46 L49 213 V219
+                   L46 222 H34 L31 219 V213 Z"/>
+
+          <path d="M74 210 H86 L89 213 V219
+                   L86 222 H74 L71 219 V213 Z"/>
+
+        </g>
+
+        <text x="108" y="221" class="sm">
+          Cat6 workstations
+        </text>
+
+        <!-- WI-FI 6 ACCESS POINT -->
+
+        <path
+          d="M662 150 H698 L704 156 V168
+             L698 174 H662 L656 168 V156 Z"
+          class="equipment"
+          fill="#f5e8dc"/>
+
+        <text x="680" y="166"
+              text-anchor="middle"
+              style="fill:#4a3728;font-size:10px">
+          EAP610
+        </text>
+
+        <text x="680" y="190"
+              text-anchor="middle"
+              class="sm">
+          Wi-Fi 6
+        </text>
+
+        <!-- DISCONNECTED COLD SPARE -->
+
+        <path
+          d="M446 213 H654 L660 219 V242
+             L654 248 H446 L440 242 V219 Z"
+          fill="none"
+          stroke="#f0b789"
+          stroke-width="2"
+          stroke-dasharray="3 4"/>
+
+        <text x="550" y="227"
+              text-anchor="middle"
+              style="font-size:10px">
+          1 cold spare switch
+        </text>
+
+        <text x="550" y="241"
+              text-anchor="middle"
+              class="sm">
+          Manual replacement only
+        </text>
+
+      </svg>
+
+    </div>
+
+    <!-- TOPOLOGY LEGEND -->
+
+    <div class="key">
+      <span><i class="k-f"></i>Fiber backbone</span>
+      <span><i class="k-c"></i>RSTP cross-link</span>
+      <span><i class="k-cat"></i>Cat6 Ethernet</span>
+      <span><i class="k-w"></i>Wireless</span>
+      <span><i class="k-spare"></i>Cold spare</span>
+    </div>
+
+  </section>
+
+  <!-- NETWORK STATISTICS -->
+
+  <section class="stats">
+
+    <div class="stat px">
+      <b>1</b>
+      <span>MikroTik Core Switch</span>
+    </div>
+
+    <div class="stat px">
+      <b>6</b>
+      <span>Active Access Switches</span>
+    </div>
+
+    <div class="stat px">
+      <b>3</b>
+      <span>Planned Redundant Cross-Links</span>
+    </div>
+
+    <div class="stat px">
+      <b>7</b>
+      <span>Proposed VLANs</span>
+    </div>
+
+  </section>
+
+  <!-- NETWORK DESIGN -->
+
+  <section class="sec">
+    <div class="hd"><h2>Network Design</h2></div>
+
+    <div class="g3">
+
+      <div class="dz px">
+        <div class="ico">
+          <svg viewBox="0 0 24 24">
+            <use href="#i-top"/>
+          </svg>
+        </div>
+
+        <h3>Hierarchical Star</h3>
+        <div class="l">Physical topology</div>
+
+        <p>
+          A shallow star-tree arrangement
+          with three additional cross-links
+          for partial-mesh redundancy.
+        </p>
+      </div>
+
+      <div class="dz px">
+        <div class="ico">
+          <svg viewBox="0 0 24 24">
+            <use href="#i-rstp"/>
+          </svg>
+        </div>
+
+        <h3>RSTP</h3>
+        <div class="l">Redundant link management</div>
+
+        <p>
+          Proposed to prevent switching loops
+          and provide alternative paths
+          for certain link failures.
+        </p>
+      </div>
+
+      <div class="dz px">
+        <div class="ico">
+          <svg viewBox="0 0 24 24">
+            <use href="#i-vlan"/>
+          </svg>
+        </div>
+
+        <h3>VLANs</h3>
+        <div class="l">Network segmentation</div>
+
+        <p>
+          Seven proposed VLANs separate
+          laboratory areas and device groups.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONNECTIVITY -->
+
+  <section class="sec">
+    <div class="hd"><h2>Connectivity</h2></div>
+
+    <div class="g3">
+
+      <div class="cn px">
+        <div class="media-line fiber"
+             aria-hidden="true"></div>
+
+        <h3>Fiber Backbone</h3>
+
+        <p>
+          Connects the core and access switches
+          through the proposed fiber links.
+        </p>
+      </div>
+
+      <div class="cn px">
+        <div class="media-line cat6"
+             aria-hidden="true">
+
+          <span class="media-packet"></span>
+          <span class="media-packet"></span>
+          <span class="media-packet"></span>
+
+        </div>
+
+        <h3>Cat6 Ethernet</h3>
+
+        <p>
+          Provides planned 1 Gbps wired
+          connections for laboratory workstations.
+        </p>
+      </div>
+
+      <div class="cn px">
+        <div class="media-line wifi"
+             aria-hidden="true"></div>
+
+        <h3>Wi-Fi 6</h3>
+
+        <p>
+          Supports wireless devices through
+          the proposed EAP610 access point.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MULTIMEDIA APPLICATIONS -->
+
+  <section class="sec">
+    <div class="hd"><h2>Multimedia Applications</h2></div>
+
+    <div class="g2">
+
+      <article class="ap px">
+        <div class="ico">
+          <svg viewBox="0 0 24 24">
+            <use href="#i-edit"/>
+          </svg>
+        </div>
+
+        <div>
+          <h3>Multimedia Production</h3>
+          <p>
+            Students can edit videos,
+            record audio, and access
+            shared multimedia project files.
+          </p>
+        </div>
+      </article>
+
+      <article class="ap px">
+        <div class="ico">
+          <svg viewBox="0 0 24 24">
+            <use href="#i-live"/>
+          </svg>
+        </div>
+
+        <div>
+          <h3>Livestreaming and Events</h3>
+          <p>
+            The proposed network supports
+            live video production and streaming
+            with planned QoS prioritization.
+          </p>
+        </div>
+      </article>
+
+      <article class="ap px">
+        <div class="ico">
+          <svg viewBox="0 0 24 24">
+            <use href="#i-learn"/>
+          </svg>
+        </div>
+
+        <div>
+          <h3>Online Learning</h3>
+          <p>
+            Students can attend online classes,
+            join video meetings, and access
+            learning materials.
+          </p>
+        </div>
+      </article>
+
+      <article class="ap px">
+        <div class="ico">
+          <svg viewBox="0 0 24 24">
+            <use href="#i-team"/>
+          </svg>
+        </div>
+
+        <div>
+          <h3>Collaboration</h3>
+          <p>
+            Students can work on shared projects
+            and transfer multimedia files
+            between authorized devices.
+          </p>
+        </div>
+      </article>
+
+      <article class="ap px">
+        <div class="ico">
+          <svg viewBox="0 0 24 24">
+            <use href="#i-store"/>
+          </svg>
+        </div>
+
+        <div>
+          <h3>Shared Digital Services</h3>
+          <p>
+            Centralized storage, network segmentation,
+            and proposed access controls support
+            organized access to shared resources.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- DESIGN OBJECTIVES -->
+
+  <section class="sec">
+    <div class="hd"><h2>Design Objectives</h2></div>
+
+    <div class="g4">
+
+      <div class="ob px">
+        <div class="ico">
+          <svg viewBox="0 0 24 24">
+            <use href="#i-speed"/>
+          </svg>
+        </div>
+
+        <h3>Performance</h3>
+        <p>
+          Planned bandwidth capacity
+          and QoS for multimedia traffic.
+        </p>
+      </div>
+
+      <div class="ob px">
+        <div class="ico">
+          <svg viewBox="0 0 24 24">
+            <use href="#i-rel"/>
+          </svg>
+        </div>
+
+        <h3>Reliability</h3>
+        <p>
+          Alternative paths for certain
+          network-link failures.
+        </p>
+      </div>
+
+      <div class="ob px">
+        <div class="ico">
+          <svg viewBox="0 0 24 24">
+            <use href="#i-sec"/>
+          </svg>
+        </div>
+
+        <h3>Security</h3>
+        <p>
+          VLAN separation and proposed
+          firewall access controls.
+        </p>
+      </div>
+
+      <div class="ob px">
+        <div class="ico">
+          <svg viewBox="0 0 24 24">
+            <use href="#i-grow"/>
+          </svg>
+        </div>
+
+        <h3>Scalability</h3>
+        <p>
+          A structured design that considers
+          future expansion.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COST -->
+
+  <section class="sec">
+    <div class="hd"><h2>Cost</h2></div>
+
+    <div class="cost px">
+      <div class="num">₱648,067</div>
+      <div class="lbl">Original equipment estimate</div>
+
+      <p>
+        This figure represents the original
+        NETLAB 1159 bill-of-materials estimate.
+        It is not a confirmed procurement price
+        or a finalized implementation budget.
+        Equipment changes and updated supplier
+        quotations would require a revised estimate.
+      </p>
+    </div>
+  </section>
+
+  <!-- KNOWN LIMITATIONS -->
+
+  <section class="sec">
+    <div class="hd"><h2>Known Limitations</h2></div>
+
+    <div class="g2">
+
+      <div class="lm px">
+        <div class="ico">
+          <svg viewBox="0 0 24 24">
+            <use href="#i-warn"/>
+          </svg>
+        </div>
+
+        <div>
+          <h3>Single Core Switch</h3>
+          <p>
+            The redundant links cannot replace
+            the core switch if it fails.
+          </p>
+        </div>
+      </div>
+
+      <div class="lm px">
+        <div class="ico">
+          <svg viewBox="0 0 24 24">
+            <use href="#i-warn"/>
+          </svg>
+        </div>
+
+        <div>
+          <h3>Single Gateway</h3>
+          <p>
+            The ER8411 remains a single
+            gateway and firewall device.
+          </p>
+        </div>
+      </div>
+
+      <div class="lm px">
+        <div class="ico">
+          <svg viewBox="0 0 24 24">
+            <use href="#i-warn"/>
+          </svg>
+        </div>
+
+        <div>
+          <h3>Backup and Recovery</h3>
+          <p>
+            The proposed backup system still
+            requires configuration, scheduled
+            backups, and restoration testing
+            before reliable recovery can be confirmed.
+          </p>
+        </div>
+      </div>
+
+      <div class="lm px">
+        <div class="ico">
+          <svg viewBox="0 0 24 24">
+            <use href="#i-warn"/>
+          </svg>
+        </div>
+
+        <div>
+          <h3>Implementation Testing</h3>
+          <p>
+            Actual network performance and
+            security configurations still
+            need to be verified.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FINAL CALL TO ACTION -->
+
+  <section class="close px">
+
+    <h2>Adopt Innovative Network Designs</h2>
+
+    <p>
+      NETLAB 1159 was designed around the activities
+      of a multimedia laboratory, from video production
+      and online learning to collaboration and shared
+      storage. But no network design should be treated
+      as final without testing.
+      Keep exploring new technologies, check equipment
+      compatibility, and consider how the network can
+      adapt as needs change.
+    </p>
+
+    <ol class="cta-list">
+      <li>
+        Explore new technologies and different network designs.
+      </li>
+
+      <li>
+        Compare equipment and check compatibility.
+      </li>
+
+      <li>
+        Test the design before putting it into use.
+      </li>
+
+      <li>
+        Consider how future needs might change the network.
+      </li>
+    </ol>
+
+    <div class="act cut">
+      Adopt innovative network designs that are tested,
+      compatible, and ready to adapt.
+    </div>
+
+  </section>
+
+</main>
+</body>
+</html>
